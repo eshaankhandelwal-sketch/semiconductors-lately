@@ -32,7 +32,7 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 // Lightweight ambient signal dots/traces shared across every page/section.
 // The count is capped and the animation stops for reduced-motion or hidden tabs.
-const particleCanvas = document.querySelector(".ambient-particles");
+const particleCanvas = document.querySelector("#pcb-particles");
 const particleContext = particleCanvas?.getContext("2d");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -48,20 +48,19 @@ if (particleCanvas && particleContext && !reducedMotion.matches) {
     particleCanvas.style.height = `${window.innerHeight}px`;
     particleContext.setTransform(scale, 0, 0, scale, 0, 0);
 
-    const count = Math.min(14, Math.max(7, Math.floor(window.innerWidth / 110)));
+    const count = Math.min(60, Math.max(35, Math.floor(window.innerWidth / 25)));
     particles = Array.from({ length: count }, (_, index) => ({
       x: (index / count) * window.innerWidth + Math.random() * 90,
       y: Math.random() * window.innerHeight,
       vx: 0.08 + Math.random() * 0.16,
       vy: (Math.random() - 0.5) * 0.09,
-      length: 18 + Math.random() * 38
+      length: 10 + Math.random() * 22,
+      mint: index % 5 === 0
     }));
   };
 
   const drawParticles = () => {
     particleContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    particleContext.strokeStyle = "rgba(212, 175, 55, 0.10)";
-    particleContext.fillStyle = "rgba(212, 175, 55, 0.22)";
 
     particles.forEach((particle) => {
       particle.x += particle.vx;
@@ -70,6 +69,8 @@ if (particleCanvas && particleContext && !reducedMotion.matches) {
       if (particle.y < -20) particle.y = window.innerHeight + 20;
       if (particle.y > window.innerHeight + 20) particle.y = -20;
 
+      particleContext.strokeStyle = particle.mint ? "rgba(98, 211, 177, 0.20)" : "rgba(212, 175, 55, 0.19)";
+      particleContext.fillStyle = particle.mint ? "rgba(98, 211, 177, 0.38)" : "rgba(212, 175, 55, 0.38)";
       particleContext.beginPath();
       particleContext.moveTo(particle.x - particle.length, particle.y);
       particleContext.lineTo(particle.x, particle.y);

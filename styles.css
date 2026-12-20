@@ -32,7 +32,7 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .pcb-background,
@@ -69,7 +69,7 @@ footer {
 
 .nav-shell {
   max-width: 1180px;
-  height: 72px;
+  height: 64px;
   margin: auto;
   padding: 0 24px;
   display: flex;
@@ -87,46 +87,17 @@ footer {
 }
 
 .brand-die {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
-  fill: none;
-  stroke: var(--copper);
-  stroke-width: 1.25;
-}
-
-.brand-die circle {
-  fill: var(--copper);
-  stroke: none;
-  opacity: 0.82;
 }
 
 .brand-copy {
-  display: grid;
-  line-height: 1.05;
-}
-
-.brand-copy strong {
   font-family: Georgia, serif;
-  font-size: 1.02rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
-}
-
-.brand-copy > span {
-  margin-top: 5px;
-  color: var(--copper);
-  font-size: 0.67rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.brand-copy i {
-  color: var(--muted);
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-style: normal;
-  letter-spacing: 0.04em;
-  text-transform: none;
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -155,7 +126,7 @@ footer {
 }
 
 .hero {
-  min-height: calc(100vh - 72px);
+  min-height: calc(100vh - 64px);
   max-width: 1180px;
   margin: auto;
   padding: 80px 24px;
@@ -659,7 +630,7 @@ footer {
 
   .nav-links {
     position: absolute;
-    top: 72px;
+    top: 64px;
     left: 0;
     right: 0;
     display: none;
@@ -714,10 +685,6 @@ footer {
 @media (max-width: 560px) {
   .nav-shell {
     padding-inline: 16px;
-  }
-
-  .brand > span:last-child {
-    display: none;
   }
 
   .hero,

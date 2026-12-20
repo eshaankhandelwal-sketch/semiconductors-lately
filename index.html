@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas class="ambient-particles" aria-hidden="true"></canvas>
+  <canvas id="pcb-particles" class="ambient-particles" aria-hidden="true"></canvas>
   <!-- The SVG remains in-page so its PCB traces can animate with native SVG elements. -->
   <svg class="pcb-background" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
     <g class="pcb-traces" fill="none" stroke="#d4af37" stroke-width="2">
@@ -42,15 +42,16 @@
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Semiconductors Lately home">
-        <svg class="brand-die" viewBox="0 0 38 38" aria-hidden="true">
-          <path d="M11 8h16l3 3v16l-3 3H11l-3-3V11z"/>
-          <path d="M8 14H3m5 5H3m5 5H3M30 14h5m-5 5h5m-5 5h5M14 8V3m5 5V3m5 5V3M14 30v5m5-5v5m5-5v5"/>
-          <circle cx="19" cy="19" r="4"/>
+        <svg class="brand-die" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <g fill="none" stroke="#d4af37" stroke-width="1.35" stroke-linecap="round">
+            <path d="M10 7h12l3 3v12l-3 3H10l-3-3V10z" fill="#0d3127"/>
+            <path d="M10 7V4M16 7V3M22 7V4M10 25v3M16 25v4M22 25v3M7 10H4M7 16H3M7 22H4M25 10h3M25 16h4M25 22h3"/>
+          </g>
+          <circle cx="12.5" cy="15" r="1.35" fill="#d4af37"/>
+          <circle cx="19.5" cy="15" r="1.35" fill="#d4af37"/>
+          <path d="M12.5 20c2.2 2 5 2 7 0" fill="none" stroke="#d4af37" stroke-width="1.15" stroke-linecap="round"/>
         </svg>
-        <span class="brand-copy">
-          <strong>Semiconductors</strong>
-          <span>Lately <i>Notes on silicon</i></span>
-        </span>
+        <span class="brand-copy">Semiconductors Lately</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <span class="sr-only">Toggle navigation</span>
