@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-01",
+    "title": "[DRAFT] Advanced-node field notes",
+    "summary": "A starter edition outline covering FinFET, GAAFET, and the tradeoffs behind transistor architecture.",
+    "url": ""
+  },
+  {
+    "date": "2026-11-01",
+    "title": "[DRAFT] India's semiconductor ecosystem",
+    "summary": "A starter edition outline for policy, fabs, OSAT, packaging, design, talent, and supply-chain dependencies.",
+    "url": ""
+  },
+  {
+    "date": "2026-10-01",
+    "title": "[DRAFT] From vacuum tubes to integrated circuits",
+    "summary": "A starter historical edition outline for the shift from discrete switching elements to monolithic chips.",
+    "url": ""
+  }
+]

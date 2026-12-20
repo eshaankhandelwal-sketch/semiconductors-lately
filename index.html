@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A learning-focused semiconductor history and VLSI roadmap">
+  <title>Silicon Current | Semiconductor Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- The SVG remains in-page so its PCB traces can animate with native SVG elements. -->
+  <svg class="pcb-background" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <g class="pcb-traces" fill="none" stroke="#d4af37" stroke-width="2">
+      <path d="M-20 150H280l70 70h220">
+        <animate attributeName="stroke-opacity" values=".12;.55;.12" dur="7s" repeatCount="indefinite"/>
+      </path>
+      <path d="M1620 230H1380l-90 90H1080">
+        <animate attributeName="stroke-opacity" values=".55;.12;.55" dur="8s" repeatCount="indefinite"/>
+      </path>
+      <path d="M120 900V690l90-90v-180">
+        <animate attributeName="stroke-opacity" values=".12;.45;.12" dur="6s" repeatCount="indefinite"/>
+      </path>
+      <path d="M1490 900V760l-110-110H1180">
+        <animate attributeName="stroke-opacity" values=".45;.12;.45" dur="9s" repeatCount="indefinite"/>
+      </path>
+      <path d="M520-20v170l65 65v120" stroke-dasharray="12 18">
+        <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M980-20v110l-70 70v160" stroke-dasharray="12 18">
+        <animate attributeName="stroke-dashoffset" from="-60" to="0" dur="5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g class="pcb-pads" fill="#d4af37">
+      <circle cx="570" cy="220" r="5"><animate attributeName="opacity" values=".2;.8;.2" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="1290" cy="320" r="5"><animate attributeName="opacity" values=".8;.2;.8" dur="5s" repeatCount="indefinite"/></circle>
+      <circle cx="210" cy="420" r="5"><animate attributeName="opacity" values=".2;.7;.2" dur="6s" repeatCount="indefinite"/></circle>
+      <circle cx="1380" cy="650" r="5"><animate attributeName="opacity" values=".7;.2;.7" dur="4.5s" repeatCount="indefinite"/></circle>
+    </g>
+  </svg>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Silicon Current home">
+        <span class="brand-mark" aria-hidden="true">Si</span>
+        <span>Silicon Current</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#history">History</a>
+        <a href="#modern">Modern Tech</a>
+        <a href="#india">India Roadmap</a>
+        <a href="#vlsi">VLSI Log</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Semiconductor learning archive</p>
+        <h1>From silicon atoms to <span>system-scale chips.</span></h1>
+        <p class="hero-copy">Explore semiconductor history, advanced manufacturing, India's roadmap, and practical VLSI concepts in one evolving learning hub.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#history">Explore the archive</a>
+          <a class="button button-secondary" href="#newsletter">Join the newsletter</a>
+        </div>
+      </div>
+      <aside class="hero-visual" aria-label="Featured concept">
+        <div class="chip">
+          <span>System</span>
+          <strong>on Chip</strong>
+          <small>LEARN · BUILD · TRACE</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="history">
+      <div class="section-heading">
+        <p class="eyebrow">01 / Foundations</p>
+        <h2>Semiconductor History</h2>
+        <p>A starter timeline from thermionic switches to three-dimensional gate structures.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-entry">
+          <div class="timeline-year">1904–1940s</div>
+          <div>
+            <h3>Vacuum-tube foundations</h3>
+            <p>Vacuum tubes provided amplification and switching for early electronics, but their size, heat, and reliability limits motivated solid-state alternatives.</p>
+            <p class="draft-note"><strong>[DRAFT]</strong> Add verified dates and examples for influential tube types and applications.</p>
+          </div>
+        </article>
+        <article class="timeline-entry">
+          <div class="timeline-year">1947</div>
+          <div>
+            <h3>Point-contact transistor</h3>
+            <p>The transistor demonstration established semiconductor switching and amplification as a practical replacement path for tubes in many systems.</p>
+            <p class="draft-note"><strong>[DRAFT]</strong> Paste verified institutional, patent, and invention-history notes here.</p>
+          </div>
+        </article>
+        <article class="timeline-entry">
+          <div class="timeline-year">1958–1959</div>
+          <div>
+            <h3>Integrated circuits</h3>
+            <p>Independent work on integrating components on a semiconductor substrate opened the route from discrete circuits to monolithic chips.</p>
+            <p class="draft-note"><strong>[DRAFT]</strong> Add source-checked details on early IC approaches and milestones.</p>
+          </div>
+        </article>
+        <article class="timeline-entry">
+          <div class="timeline-year">1960s–1970s</div>
+          <div>
+            <h3>Planar process and MOS growth</h3>
+            <p>Planar fabrication and MOS technology enabled repeatable manufacturing; CMOS later became central because of its favorable active power behavior.</p>
+            <p class="draft-note"><strong>[DRAFT]</strong> Insert verified milestones, names, dates, and process-generation notes.</p>
+          </div>
+        </article>
+        <article class="timeline-entry">
+          <div class="timeline-year">1971 onward</div>
+          <div>
+            <h3>Microprocessors and scaling</h3>
+            <p>Microprocessors brought general-purpose logic to a single package, while lithography, materials, and circuit advances accelerated scaling.</p>
+            <p class="draft-note"><strong>[DRAFT]</strong> Add exact product examples and dates from selected sources.</p>
+          </div>
+        </article>
+        <article class="timeline-entry">
+          <div class="timeline-year">2000s–2010s</div>
+          <div>
+            <h3>FinFET: 3D planar evolution</h3>
+            <p>Tri-gate/FinFET structures wrap or approach the channel with more gate control, reducing leakage and improving control as planar scaling becomes harder.</p>
+            <p class="draft-note"><strong>[DRAFT]</strong> Add verified high-volume introduction milestones and generation examples.</p>
+          </div>
+        </article>
+        <article class="timeline-entry">
+          <div class="timeline-year">2020s onward</div>
+          <div>
+            <h3>GAAFET and nanosheets</h3>
+            <p>Gate-all-around transistors surround the channel with gate material, improving electrostatic control and creating a route for further node development.</p>
+            <p class="draft-note"><strong>[DRAFT]</strong> Paste verified product, foundry, node, and commercialization facts later.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="modern">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Advanced nodes</p>
+        <h2>Modern Tech</h2>
+        <p>Three concepts shaping today's performance, power, and manufacturing limits.</p>
+      </div>
+      <div class="card-grid three">
+        <article class="card feature-card">
+          <div class="feature-symbol" aria-hidden="true">λ</div>
+          <h3>EUV</h3>
+          <p>Extreme ultraviolet lithography enables finer patterning with wavelengths that support advanced logic scaling.</p>
+          <small>Patterning &amp; resolution</small>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-symbol" aria-hidden="true">G</div>
+          <h3>GAAFET</h3>
+          <p>Gate-all-around structures improve electrostatic control as conventional planar transistors face scaling limits.</p>
+          <small>Device architecture</small>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-symbol" aria-hidden="true">C</div>
+          <h3>Chiplets</h3>
+          <p>Modular dies connect through advanced packaging, enabling reuse and balancing yield, cost, and performance.</p>
+          <small>Advanced packaging</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="india">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Ecosystem</p>
+        <h2>India's Semiconductor Stance</h2>
+        <p>A starter view of policy, manufacturing momentum, packaging, and the design ecosystem.</p>
+      </div>
+      <div class="stance-grid">
+        <article class="stance-card">
+          <span class="stance-index">Policy / 01</span>
+          <h3>India Semiconductor Mission</h3>
+          <p>India's semiconductor policy effort combines investment incentives, strategic manufacturing goals, and programs intended to strengthen the broader ecosystem.</p>
+          <p class="draft-note"><strong>[DRAFT]</strong> Add launch date, administering body, scheme structure, budget figures, and official-source links after verification.</p>
+        </article>
+        <article class="stance-card">
+          <span class="stance-index">Industry / 02</span>
+          <h3>Fab &amp; OSAT momentum</h3>
+          <p>Commercial momentum spans proposals or projects in fabrication, outsourced semiconductor assembly and test, and advanced packaging—areas with very different facilities, supply chains, and timelines.</p>
+          <p class="draft-note"><strong>[DRAFT]</strong> Add announced projects, locations, partners, statuses, technology focus, investment, and commissioning facts only after source checks.</p>
+        </article>
+        <article class="stance-card">
+          <span class="stance-index">Talent / 03</span>
+          <h3>Design ecosystem</h3>
+          <p>India's established role in chip design, embedded software, and R&D provides a base for startups, universities, multinational engineering teams, and deeper local IP development.</p>
+          <p class="draft-note"><strong>[DRAFT]</strong> Add verified workforce, tape-out, startup, EDA-access, university, and IP-development metrics later.</p>
+        </article>
+        <article class="stance-card stance-card-wide">
+          <span class="stance-index">Context / 04</span>
+          <h3>Strategic gaps and dependencies</h3>
+          <p>A durable domestic ecosystem depends on equipment and material supply, utilities and infrastructure, skilled operations talent, export access, and sustained demand—not incentives alone.</p>
+          <p class="draft-note"><strong>[DRAFT]</strong> Replace this summary with verified strengths, constraints, regional dependencies, and near-term milestones.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="vlsi">
+      <div class="section-heading">
+        <p class="eyebrow">04 / Learning log</p>
+        <h2>VLSI Learning Log</h2>
+        <p>Structured notes for an aspiring VLSI design engineer. Duplicate the card template below to add an entry.</p>
+      </div>
+      <div class="log-grid" id="vlsi-log"></div>
+
+      <!-- Reusable entry template: script.js clones this structure and fills each field. -->
+      <template id="vlsi-entry-template">
+        <article class="log-entry">
+          <header class="log-entry-header">
+            <time></time>
+            <span class="log-topic"></span>
+          </header>
+          <div class="log-field">
+            <h3>Key takeaway</h3>
+            <p class="log-takeaway"></p>
+          </div>
+          <div class="log-field">
+            <h3>Verilog / SystemVerilog snippet</h3>
+            <pre><code class="log-snippet"></code></pre>
+          </div>
+          <a class="log-related" target="_blank" rel="noopener">Related news or issue</a>
+        </article>
+      </template>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div>
+        <p class="eyebrow">Monthly signal</p>
+        <h2>Receive the next field note.</h2>
+        <p>Semiconductor concepts, learning resources, and ecosystem updates—without the noise.</p>
+      </div>
+      <form class="signup-form" novalidate>
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button type="submit">Subscribe</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="issue-archive" aria-labelledby="issue-archive-title">
+      <div class="section-heading">
+        <p class="eyebrow">Newsletter archive</p>
+        <h2 id="issue-archive-title">Past issues</h2>
+        <p>Browse editions stored in one JSON file. Add a new edition there without changing this layout.</p>
+      </div>
+      <div class="issue-grid" id="issue-grid" aria-live="polite">
+        <p class="issue-loading">Loading newsletter editions...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Silicon Current · A semiconductor learning archive</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

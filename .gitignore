@@ -1,0 +1,18 @@
+# Local operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.code-workspace
+
+# Logs and local preview output
+*.log
+.cache/
+dist/
+coverage/
+
+# Common local environment files
+.env
+.env.*
+!.env.example
