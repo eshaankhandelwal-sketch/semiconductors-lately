@@ -1,11 +1,11 @@
 :root {
-  --solder: #0b1f17;
-  --solder-soft: #10291e;
+  --solder: #07221b;
+  --solder-soft: #0d3127;
   --copper: #d4af37;
   --off-white: #f4f1e8;
   --muted: #b9bbaa;
-  --line: rgba(212, 175, 55, 0.24);
-  --surface: rgba(16, 41, 30, 0.88);
+  --line: rgba(212, 175, 55, 0.22);
+  --surface: rgba(13, 49, 39, 0.88);
 }
 
 * {
@@ -25,6 +25,28 @@ body {
   line-height: 1.6;
 }
 
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.pcb-background,
+.site-header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.pcb-background {
+  z-index: -1;
+}
+
 .pcb-background {
   position: fixed;
   inset: 0;
@@ -41,7 +63,7 @@ body {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: rgba(11, 31, 23, 0.94);
+  background: rgba(7, 34, 27, 0.94);
   backdrop-filter: blur(12px);
 }
 
@@ -62,18 +84,49 @@ body {
   gap: 10px;
   color: var(--off-white);
   text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
-.brand-mark {
-  width: 34px;
-  height: 34px;
+.brand-die {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 1.25;
+}
+
+.brand-die circle {
+  fill: var(--copper);
+  stroke: none;
+  opacity: 0.82;
+}
+
+.brand-copy {
   display: grid;
-  place-items: center;
-  border: 1px solid var(--copper);
-  color: var(--copper);
+  line-height: 1.05;
+}
+
+.brand-copy strong {
   font-family: Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand-copy > span {
+  margin-top: 5px;
+  color: var(--copper);
+  font-size: 0.67rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brand-copy i {
+  color: var(--muted);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 .nav-links {
@@ -173,39 +226,44 @@ h1 span {
   place-items: center;
 }
 
-.chip {
-  width: min(280px, 70vw);
-  aspect-ratio: 1;
-  display: grid;
-  align-content: center;
-  text-align: center;
-  border: 1px solid var(--copper);
-  outline: 14px solid rgba(212, 175, 55, 0.08);
-  background:
-    linear-gradient(90deg, transparent 49.5%, var(--line) 50%, transparent 50.5%),
-    linear-gradient(transparent 49.5%, var(--line) 50%, transparent 50.5%),
-    var(--surface);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
-  transform: rotate(3deg);
+.ic-package {
+  width: min(430px, 72vw);
+  overflow: visible;
+  transition: transform 220ms ease, filter 220ms ease;
 }
 
-.chip span {
-  color: var(--muted);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.hero-visual:hover .ic-package,
+.ic-package:focus-visible {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 16px 18px rgba(212, 175, 55, 0.12));
 }
 
-.chip strong {
-  color: var(--copper);
-  font-family: Georgia, serif;
-  font-size: 2.2rem;
+.package-pins rect {
+  opacity: 0.82;
+  transition: opacity 180ms ease;
 }
 
-.chip small {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
+.ic-package:hover .package-pins rect {
+  opacity: 1;
+}
+
+.floor-tile rect {
+  fill: rgba(13, 49, 39, 0.96);
+  transition: fill 180ms ease, stroke-opacity 180ms ease;
+}
+
+.floor-tile:hover rect {
+  fill: rgba(212, 175, 55, 0.16);
+  stroke-opacity: 1;
+}
+
+.bus-lines path {
+  stroke-dasharray: 5 7;
+  animation: busFlow 4s linear infinite;
+}
+
+@keyframes busFlow {
+  to { stroke-dashoffset: -24; }
 }
 
 .section {
@@ -432,7 +490,7 @@ h1 span {
   padding: 16px;
   border-left: 2px solid var(--copper);
   color: var(--off-white);
-  background: rgba(11, 31, 23, 0.95);
+  background: rgba(7, 34, 27, 0.95);
   font-size: 0.82rem;
   white-space: pre;
 }
@@ -694,6 +752,14 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .ambient-particles {
+    display: none;
+  }
+
+  .bus-lines path {
+    animation: none;
   }
 
   .pcb-background animate {

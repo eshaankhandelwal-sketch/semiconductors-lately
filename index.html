@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas class="ambient-particles" aria-hidden="true"></canvas>
   <!-- The SVG remains in-page so its PCB traces can animate with native SVG elements. -->
   <svg class="pcb-background" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
     <g class="pcb-traces" fill="none" stroke="#d4af37" stroke-width="2">
@@ -40,9 +41,16 @@
 
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand" href="#home" aria-label="Silicon Current home">
-        <span class="brand-mark" aria-hidden="true">Si</span>
-        <span>Silicon Current</span>
+      <a class="brand" href="#home" aria-label="Semiconductors Lately home">
+        <svg class="brand-die" viewBox="0 0 38 38" aria-hidden="true">
+          <path d="M11 8h16l3 3v16l-3 3H11l-3-3V11z"/>
+          <path d="M8 14H3m5 5H3m5 5H3M30 14h5m-5 5h5m-5 5h5M14 8V3m5 5V3m5 5V3M14 30v5m5-5v5m5-5v5"/>
+          <circle cx="19" cy="19" r="4"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>Semiconductors</strong>
+          <span>Lately <i>Notes on silicon</i></span>
+        </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <span class="sr-only">Toggle navigation</span>
@@ -71,11 +79,45 @@
         </div>
       </div>
       <aside class="hero-visual" aria-label="Featured concept">
-        <div class="chip">
-          <span>System</span>
-          <strong>on Chip</strong>
-          <small>LEARN · BUILD · TRACE</small>
-        </div>
+        <svg class="ic-package" viewBox="0 0 430 430" role="img" aria-label="System on chip package with CPU, NPU, SRAM and I/O floorplan">
+          <defs>
+            <linearGradient id="packageLid" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#17493a"/>
+              <stop offset="1" stop-color="#0b3027"/>
+            </linearGradient>
+            <filter id="packageShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#020906" flood-opacity=".55"/>
+            </filter>
+          </defs>
+          <g class="package-pins" fill="#d4af37">
+            <g class="pins-top">
+              <rect x="98" y="18" width="10" height="44" rx="3"/><rect x="126" y="18" width="10" height="44" rx="3"/><rect x="154" y="18" width="10" height="44" rx="3"/><rect x="182" y="18" width="10" height="44" rx="3"/><rect x="210" y="18" width="10" height="44" rx="3"/><rect x="238" y="18" width="10" height="44" rx="3"/><rect x="266" y="18" width="10" height="44" rx="3"/><rect x="294" y="18" width="10" height="44" rx="3"/><rect x="322" y="18" width="10" height="44" rx="3"/>
+            </g>
+            <g class="pins-bottom">
+              <rect x="98" y="368" width="10" height="44" rx="3"/><rect x="126" y="368" width="10" height="44" rx="3"/><rect x="154" y="368" width="10" height="44" rx="3"/><rect x="182" y="368" width="10" height="44" rx="3"/><rect x="210" y="368" width="10" height="44" rx="3"/><rect x="238" y="368" width="10" height="44" rx="3"/><rect x="266" y="368" width="10" height="44" rx="3"/><rect x="294" y="368" width="10" height="44" rx="3"/><rect x="322" y="368" width="10" height="44" rx="3"/>
+            </g>
+            <g class="pins-left">
+              <rect x="18" y="98" width="44" height="10" rx="3"/><rect x="18" y="126" width="44" height="10" rx="3"/><rect x="18" y="154" width="44" height="10" rx="3"/><rect x="18" y="182" width="44" height="10" rx="3"/><rect x="18" y="210" width="44" height="10" rx="3"/><rect x="18" y="238" width="44" height="10" rx="3"/><rect x="18" y="266" width="44" height="10" rx="3"/><rect x="18" y="294" width="44" height="10" rx="3"/><rect x="18" y="322" width="44" height="10" rx="3"/>
+            </g>
+            <g class="pins-right">
+              <rect x="368" y="98" width="44" height="10" rx="3"/><rect x="368" y="126" width="44" height="10" rx="3"/><rect x="368" y="154" width="44" height="10" rx="3"/><rect x="368" y="182" width="44" height="10" rx="3"/><rect x="368" y="210" width="44" height="10" rx="3"/><rect x="368" y="238" width="44" height="10" rx="3"/><rect x="368" y="266" width="44" height="10" rx="3"/><rect x="368" y="294" width="44" height="10" rx="3"/><rect x="368" y="322" width="44" height="10" rx="3"/>
+            </g>
+          </g>
+          <g filter="url(#packageShadow)">
+            <path class="package-lid" d="M84 65h262l19 19v262l-19 19H84l-19-19V84z" fill="url(#packageLid)" stroke="#d4af37" stroke-opacity=".55"/>
+            <path d="M84 65h262l19 19H103z" fill="#f4f1e8" opacity=".035"/>
+            <g class="floorplan" stroke="#d4af37" stroke-opacity=".7" font-family="Segoe UI, sans-serif" text-anchor="middle">
+              <g class="floor-tile"><rect x="102" y="103" width="94" height="94" rx="3"/><text x="149" y="155" fill="#f4f1e8" stroke="none" font-size="15">CPU</text></g>
+              <g class="floor-tile"><rect x="205" y="103" width="123" height="94" rx="3"/><text x="266" y="155" fill="#f4f1e8" stroke="none" font-size="15">NPU</text></g>
+              <g class="floor-tile"><rect x="102" y="206" width="123" height="115" rx="3"/><text x="163" y="268" fill="#f4f1e8" stroke="none" font-size="15">SRAM</text></g>
+              <g class="floor-tile"><rect x="234" y="206" width="94" height="52" rx="3"/><text x="281" y="237" fill="#f4f1e8" stroke="none" font-size="13">IO</text></g>
+              <g class="floor-tile"><rect x="234" y="267" width="94" height="54" rx="3"/><text x="281" y="299" fill="#f4f1e8" stroke="none" font-size="12">PHY</text></g>
+            </g>
+            <g class="bus-lines" fill="none" stroke="#d4af37" stroke-width="2" stroke-opacity=".38">
+              <path d="M196 150h9v52h-9"/><path d="M266 197v9h-103v-9"/><path d="M328 232h18v84h-18"/><path d="M225 321v13H86"/>
+            </g>
+          </g>
+        </svg>
       </aside>
     </section>
 

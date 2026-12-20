@@ -30,6 +30,67 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => sectionObserver.observe(section));
 
+// Lightweight ambient signal dots/traces shared across every page/section.
+// The count is capped and the animation stops for reduced-motion or hidden tabs.
+const particleCanvas = document.querySelector(".ambient-particles");
+const particleContext = particleCanvas?.getContext("2d");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (particleCanvas && particleContext && !reducedMotion.matches) {
+  let particles = [];
+  let animationFrame = 0;
+
+  const resizeParticles = () => {
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    particleCanvas.width = Math.floor(window.innerWidth * scale);
+    particleCanvas.height = Math.floor(window.innerHeight * scale);
+    particleCanvas.style.width = `${window.innerWidth}px`;
+    particleCanvas.style.height = `${window.innerHeight}px`;
+    particleContext.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const count = Math.min(14, Math.max(7, Math.floor(window.innerWidth / 110)));
+    particles = Array.from({ length: count }, (_, index) => ({
+      x: (index / count) * window.innerWidth + Math.random() * 90,
+      y: Math.random() * window.innerHeight,
+      vx: 0.08 + Math.random() * 0.16,
+      vy: (Math.random() - 0.5) * 0.09,
+      length: 18 + Math.random() * 38
+    }));
+  };
+
+  const drawParticles = () => {
+    particleContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    particleContext.strokeStyle = "rgba(212, 175, 55, 0.10)";
+    particleContext.fillStyle = "rgba(212, 175, 55, 0.22)";
+
+    particles.forEach((particle) => {
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      if (particle.x > window.innerWidth + particle.length) particle.x = -particle.length;
+      if (particle.y < -20) particle.y = window.innerHeight + 20;
+      if (particle.y > window.innerHeight + 20) particle.y = -20;
+
+      particleContext.beginPath();
+      particleContext.moveTo(particle.x - particle.length, particle.y);
+      particleContext.lineTo(particle.x, particle.y);
+      particleContext.stroke();
+      particleContext.beginPath();
+      particleContext.arc(particle.x, particle.y, 1.2, 0, Math.PI * 2);
+      particleContext.fill();
+    });
+
+    if (!document.hidden) animationFrame = requestAnimationFrame(drawParticles);
+  };
+
+  resizeParticles();
+  drawParticles();
+  window.addEventListener("resize", resizeParticles);
+  document.addEventListener("visibilitychange", () => {
+    cancelAnimationFrame(animationFrame);
+    if (!document.hidden) drawParticles();
+  });
+}
+
 // This lightweight demo validates input and confirms submission locally; a production
 // newsletter would POST the address to a consent-aware mailing provider or backend.
 const signupForm = document.querySelector(".signup-form");
