@@ -1,0 +1,8 @@
+[
+  {"term":"PPA","definition":"Power, performance, and area—the three linked optimization targets for integrated circuit design.","takeaway":"Improvements often trade one dimension against another; report PPA with the workload and technology assumptions."},
+  {"term":"FinFET vs. GAA","definition":"FinFET uses a fin-shaped channel controlled by gates on three sides; GAA surrounds stacked nanosheet or nanowire channels on all sides.","takeaway":"GAA offers stronger electrostatic control as critical pitches continue to shrink."},
+  {"term":"EUV / High-NA","definition":"Extreme ultraviolet lithography patterning uses 13.5 nm wavelength light; High-NA systems support smaller features through higher numerical aperture.","takeaway":"Improved resolution comes with tighter focus, patterning, and process-control demands."},
+  {"term":"STA","definition":"Static timing analysis checks setup and hold paths without requiring simulation vectors.","takeaway":"Use realistic clocks, constraints, parasitics, and corners; a clean report depends on complete inputs."},
+  {"term":"DRC / LVS","definition":"DRC checks layout manufacturing rules; LVS compares layout connectivity and devices with the schematic netlist.","takeaway":"Physical verification bridges intended logic and fabricatable implementation."},
+  {"term":"Setup / Hold","definition":"Setup requires a data signal to arrive before the capture edge; hold requires it to remain stable after the edge.","takeaway":"Clock uncertainty and on-chip variation affect margins at both boundaries."}
+]

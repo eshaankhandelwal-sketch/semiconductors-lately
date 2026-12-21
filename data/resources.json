@@ -1,0 +1,6 @@
+[
+  {"category":"Textbooks","items":["Jan M. Rabaey, Digital Integrated Circuits","N. Weste & D. Harris, CMOS VLSI Design"]},
+  {"category":"Open Lectures","items":["NPTEL semiconductor and VLSI lecture series"]},
+  {"category":"Foundry Blogs","items":["Samsung Foundry, TSMC, and Intel Foundry process and technology publications"]},
+  {"category":"Papers","items":["Primary transistor, IC, planar process, FinFET, GAA, and packaging papers selected for archival reading"]}
+]

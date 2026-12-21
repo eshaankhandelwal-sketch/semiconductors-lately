@@ -1,0 +1,9 @@
+[
+  {"category":"EDA","summary":"Electronic design automation tools for specification, synthesis, simulation, verification, implementation, and signoff.","dependencies":"Tool qualifications, PDKs, models, compute, and skilled flows."},
+  {"category":"IP","summary":"Reusable processor, interface, memory, analog, and foundation intellectual-property blocks.","dependencies":"Integration, licensing, verification, and process portability."},
+  {"category":"Fabless","summary":"Companies that design chips and contract manufacturing and packaging to specialized partners.","dependencies":"Foundry access, EDA/IP, packaging, and supply predictability."},
+  {"category":"Foundries","summary":"Manufacturers that process wafers for logic and specialty semiconductor products.","dependencies":"Lithography, deposition, metrology, yield, utilities, and qualified suppliers."},
+  {"category":"Equipment","summary":"Lithography, deposition, etch, metrology, inspection, implantation, and other fab tools.","dependencies":"Long lead times, field service, spares, and installed-base expertise."},
+  {"category":"OSAT","summary":"Outsourced semiconductor assembly and test providers for packaging and final test.","dependencies":"Substrates, bumping, assembly, test capacity, and logistics."},
+  {"category":"Wafers & Chemicals","summary":"Silicon wafers, photoresists, gases, wet chemicals, target materials, and consumables.","dependencies":"Purity, contamination control, qualification, inventory, and resilient logistics."}
+]

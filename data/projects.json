@@ -1,0 +1,5 @@
+[
+  {"title":"Verilog/SystemVerilog mini-build","status":"Starter template — upload or link future lab","summary":"Add a small synthesizable RTL lab, testbench, waveform observations, and synthesis/timing learnings.","topics":["RTL","Testbenches","Synthesis"]},
+  {"title":"OpenLane flow mini-build","status":"Starter template — upload or link future lab","summary":"Document floorplanning, placement, clock tree, routing, and signoff steps for a small open-source flow.","topics":["Floorplan","CTS","PnR","Signoff"]},
+  {"title":"SPICE circuit mini-build","status":"Starter template — upload or link future lab","summary":"Capture device/circuit setup, operating-point checks, sweeps, and measured or simulated conclusions.","topics":["MOSFET","DC","AC","Transient"]}
+]

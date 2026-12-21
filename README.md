@@ -2,6 +2,8 @@
 
 A static semiconductor learning and newsletter archive built with semantic HTML, CSS, and vanilla JavaScript.
 
+The site is split into ten relative-link pages: Home, History, Modern Tech, India Roadmap, VLSI Log, Newsletter, Glossary, Supply Chain, Projects, and Resources.
+
 ## Preview locally
 
 1. In VS Code, install Microsoft's **Live Preview** extension, open `index.html`, and choose **Live Preview: Show Preview**.
@@ -11,7 +13,7 @@ A static semiconductor learning and newsletter archive built with semantic HTML,
    python -m http.server 8000
    ```
 
-   Open `http://localhost:8000`. HTTP is required for `./data/issues.json` and `./data/history.json` to load with `fetch`.
+   Open `http://localhost:8000`. HTTP is required for `./data/*.json` files to load with `fetch`.
 
 ## Publish updates
 
