@@ -48,7 +48,7 @@ if (particleCanvas && particleContext && !reducedMotion.matches) {
     particleCanvas.style.height = `${window.innerHeight}px`;
     particleContext.setTransform(scale, 0, 0, scale, 0, 0);
 
-    const count = Math.min(60, Math.max(35, Math.floor(window.innerWidth / 25)));
+    const count = Math.min(78, Math.max(48, Math.floor(window.innerWidth / 19)));
     particles = Array.from({ length: count }, (_, index) => ({
       x: (index / count) * window.innerWidth + Math.random() * 90,
       y: Math.random() * window.innerHeight,
@@ -58,6 +58,13 @@ if (particleCanvas && particleContext && !reducedMotion.matches) {
       mint: index % 5 === 0
     }));
   };
+
+  const pulses = Array.from({ length: 5 }, (_, index) => ({
+    axis: index % 2 === 0 ? "horizontal" : "vertical",
+    position: 0.12 + ((index * 0.173) % 0.76),
+    progress: (index * 0.19) % 1,
+    speed: 0.0018 + (index % 3) * 0.0005
+  }));
 
   const drawParticles = () => {
     particleContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -78,6 +85,20 @@ if (particleCanvas && particleContext && !reducedMotion.matches) {
       particleContext.beginPath();
       particleContext.arc(particle.x, particle.y, 1.2, 0, Math.PI * 2);
       particleContext.fill();
+    });
+
+    pulses.forEach((pulse) => {
+      pulse.progress = (pulse.progress + pulse.speed) % 1;
+      particleContext.fillStyle = "rgba(98, 211, 177, 0.16)";
+      if (pulse.axis === "horizontal") {
+        const y = pulse.position * window.innerHeight;
+        const x = pulse.progress * window.innerWidth;
+        particleContext.fillRect(x - 1, y - 1, 2, 2);
+      } else {
+        const x = pulse.position * window.innerWidth;
+        const y = pulse.progress * window.innerHeight;
+        particleContext.fillRect(x - 1, y - 1, 2, 2);
+      }
     });
 
     if (!document.hidden) animationFrame = requestAnimationFrame(drawParticles);
@@ -107,7 +128,7 @@ signupForm.addEventListener("submit", (event) => {
     return;
   }
 
-  formStatus.textContent = "Subscribed — welcome to Silicon Current.";
+  formStatus.textContent = "Subscribed — welcome to Semiconductors Lately.";
   signupForm.reset();
 });
 
@@ -168,7 +189,7 @@ const issueGrid = document.querySelector("#issue-grid");
 // the renderer keeps the page layout and markup consistent for future issues.
 async function renderIssues() {
   try {
-    const response = await fetch("data/issues.json");
+    const response = await fetch("./data/issues.json");
     if (!response.ok) throw new Error(`Archive request failed (${response.status})`);
 
     const issues = await response.json();

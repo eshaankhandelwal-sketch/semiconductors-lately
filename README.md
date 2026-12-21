@@ -1,4 +1,4 @@
-# Silicon Current
+# Semiconductors Lately
 
 A static semiconductor learning and newsletter archive built with semantic HTML, CSS, and vanilla JavaScript.
 
@@ -11,7 +11,7 @@ A static semiconductor learning and newsletter archive built with semantic HTML,
    python -m http.server 8000
    ```
 
-   Open `http://localhost:8000`. HTTP is required for `data/issues.json` to load with `fetch`.
+   Open `http://localhost:8000`. HTTP is required for `./data/issues.json` and `./data/history.json` to load with `fetch`.
 
 ## Publish updates
 
