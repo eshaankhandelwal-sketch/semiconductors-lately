@@ -211,3 +211,87 @@ async function renderIssues() {
 }
 
 renderIssues();
+
+// History is data-driven so eras can be maintained independently of presentation.
+// Relative fetch paths preserve GitHub Pages subdirectory hosting.
+async function renderHistory() {
+  const timeline = document.querySelector("#history-timeline");
+  if (!timeline) return;
+
+  try {
+    const response = await fetch("./data/history.json");
+    if (!response.ok) throw new Error(`History request failed (${response.status})`);
+    const entries = await response.json();
+    if (!Array.isArray(entries)) throw new Error("History data must be an array");
+
+    timeline.replaceChildren();
+    entries.forEach((entry) => {
+      const card = document.createElement("article");
+      card.className = "timeline-entry";
+      card.dataset.entryId = entry.id;
+
+      const era = document.createElement("div");
+      era.className = "timeline-year";
+      era.textContent = entry.era;
+
+      const content = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = entry.title;
+      const summary = document.createElement("p");
+      summary.textContent = entry.summary;
+
+      const takeaway = document.createElement("p");
+      takeaway.className = "vlsi-takeaway";
+      const takeawayLabel = document.createElement("strong");
+      takeawayLabel.textContent = "VLSI Engineer Takeaway:";
+      takeaway.append(takeawayLabel, document.createTextNode(` ${entry.vlsiTakeaway}`));
+
+      const citations = document.createElement("details");
+      citations.className = "history-citations";
+      const citationLabel = document.createElement("summary");
+      citationLabel.textContent = "Citations & Reading";
+      citations.append(citationLabel);
+
+      const sources = document.createElement("div");
+      sources.className = "citation-columns";
+      const primary = document.createElement("section");
+      const primaryLabel = document.createElement("h4");
+      primaryLabel.textContent = "Primary Sources";
+      const primaryList = document.createElement("ul");
+      entry.primarySources.forEach((source) => {
+        const item = document.createElement("li");
+        item.textContent = source;
+        primaryList.append(item);
+      });
+      primary.append(primaryLabel, primaryList);
+
+      const further = document.createElement("section");
+      const furtherLabel = document.createElement("h4");
+      furtherLabel.textContent = "Further Reading";
+      const furtherList = document.createElement("ul");
+      if (entry.furtherReading.length) {
+        entry.furtherReading.forEach((source) => {
+          const item = document.createElement("li");
+          item.textContent = source;
+          furtherList.append(item);
+        });
+      } else {
+        const item = document.createElement("li");
+        item.textContent = "Selected architecture archives to be added.";
+        furtherList.append(item);
+      }
+      further.append(furtherLabel, furtherList);
+      sources.append(primary, further);
+      citations.append(sources);
+
+      content.append(title, summary, takeaway, citations);
+      card.append(era, content);
+      timeline.append(card);
+    });
+  } catch (error) {
+    timeline.innerHTML = '<p class="history-error">History could not be loaded. Serve this static site over HTTP (for example with a local server); <code>file://</code> browsers may block JSON fetches.</p>';
+    console.error(error);
+  }
+}
+
+renderHistory();

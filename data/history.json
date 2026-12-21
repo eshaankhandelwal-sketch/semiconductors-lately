@@ -1,0 +1,98 @@
+[
+  {
+    "id": "vacuum-tubes",
+    "era": "1904–1940s",
+    "title": "Vacuum-tube foundations",
+    "summary": "Vacuum tubes enabled early electronic rectification and amplification, laying the groundwork for radio and computing before solid-state devices took over.",
+    "vlsiTakeaway": "High filament power, heat dissipation, bulk, and vacuum-seal reliability limits made large-scale integration impractical, motivating solid-state switches.",
+    "primarySources": [
+      "John Ambrose Fleming, UK oscillation valve patent (filed Nov 1904; issued Sep 1905)."
+    ],
+    "furtherReading": [
+      "Historical overview of thermionic diode (Fleming valve), triode (control grid), and tetrode/beam-tetrode screen-grid evolution."
+    ]
+  },
+  {
+    "id": "point-contact-transistor",
+    "era": "1947",
+    "title": "Point-contact transistor",
+    "summary": "Invented at Bell Telephone Laboratories (Dec 1947) by John Bardeen and Walter Brattain using a germanium block with two closely spaced gold foil contacts; commercialized as the metal-cartridge \"Type A\" transistor.",
+    "vlsiTakeaway": "Proved solid-state carrier modulation could replace fragile hot cathodes for amplification and switching—unlocking drastic reductions in power and volume.",
+    "primarySources": [
+      "J. Bardeen & W. H. Brattain, \"The Transistor, a Semi-Conductor Triode,\" Physical Review, Vol. 74, No. 2 (July 15, 1948), pp. 230–231.",
+      "U.S. Patent 2,524,035 (filed June 17, 1948; issued Oct 3, 1950).",
+      "Brattain's Dec 1947 Bell Labs logbook."
+    ],
+    "furtherReading": [
+      "Computer History Museum, \"The Silicon Engine\" — 1947: Invention of the Point-Contact Transistor."
+    ]
+  },
+  {
+    "id": "integrated-circuits",
+    "era": "1958–1959",
+    "title": "Integrated circuits",
+    "summary": "Jack Kilby (Texas Instruments, 1958) demonstrated a circuit on a single etched germanium block wired with gold bonds (2000 Nobel Prize in Physics). Robert Noyce (Fairchild Semiconductor, 1959) paired Jean Hoerni's planar process with deposited aluminum interconnects and Kurt Lehovec's p-n junction isolation to make monolithic silicon ICs manufacturable.",
+    "vlsiTakeaway": "Eliminated manual discrete wiring (\"tyranny of numbers\"), slashing assembly defects and interconnect parasitics while opening the door to batch lithography.",
+    "primarySources": [
+      "Robert N. Noyce, U.S. Patent 2,981,877 (filed July 30, 1959; issued Apr 25, 1961).",
+      "Kurt Lehovec, U.S. Patent 3,029,366 (filed Apr 22, 1959; issued Apr 10, 1962)."
+    ],
+    "furtherReading": [
+      "Computer History Museum, \"The Silicon Engine\" — 1959: Practical Monolithic Integrated Circuit Concept Patented."
+    ]
+  },
+  {
+    "id": "planar-mos",
+    "era": "1960s–1970s",
+    "title": "Planar process and MOS growth",
+    "summary": "Jean Hoerni (Fairchild Semiconductor) developed the planar manufacturing process using silicon dioxide passivation and flat surface layers, forming the fabrication blueprint still used in modern ICs.",
+    "vlsiTakeaway": "SiO2 surface passivation suppressed interface leakage and enabled flat, repeatable photolithography—making dense MOS and later CMOS scaling economically viable.",
+    "primarySources": [
+      "Gordon E. Moore, \"The Role of Fairchild in Silicon Technology,\" Proceedings of the IEEE, Vol. 86, Issue 1 (Jan 1998), pp. 53–62."
+    ],
+    "furtherReading": [
+      "Michael Riordan, \"The Silicon Dioxide Solution,\" IEEE Spectrum (Dec 2007), pp. 44–50."
+    ]
+  },
+  {
+    "id": "microprocessors",
+    "era": "1971 onward",
+    "title": "Microprocessors and scaling",
+    "summary": "General-purpose CPUs brought arithmetic, control, and registers onto a single die, accelerating decades of lithography and architectural scaling.",
+    "vlsiTakeaway": "Shrinking gate lengths drove clock speeds and density until power density (Dennard scaling breakdown) and interconnect RC delay began dominating chip budgets.",
+    "primarySources": [
+      "Pending verified microprocessor SKU launch table (e.g., 4004, 8086, Pentium, modern SoCs)."
+    ],
+    "furtherReading": []
+  },
+  {
+    "id": "finfet",
+    "era": "2000s–2010s",
+    "title": "FinFET: 3D planar evolution",
+    "summary": "DARPA-funded UC Berkeley team led by Digh Hisamoto and Chenming Hu demonstrated sub-50 nm p-channel FinFET (1999), 15 nm (2001), 10 nm (2002), and high-k/metal gate FinFET (2004). Intel commercialized the architecture as 22 nm \"Tri-Gate\" in 2011; memory ramps followed (SK Hynix 16 nm NAND & Samsung 10 nm MLC NAND, 2013; TSMC 7 nm SRAM, 2017).",
+    "vlsiTakeaway": "Raising the channel into a vertical fin let the gate wrap three sides, restoring electrostatic control to fight short-channel effects and subthreshold leakage when planar MOSFETs ran out of headroom.",
+    "primarySources": [
+      "DARPA/UC Berkeley FinFET demonstrations (1999–2004).",
+      "Intel 22 nm Tri-Gate commercialization (2011).",
+      "2020 IEEE Medal of Honor citation (Chenming Hu)."
+    ],
+    "furtherReading": [
+      "Computer History Museum / IEEE historical coverage on the transition from planar CMOS to 3D FinFETs."
+    ]
+  },
+  {
+    "id": "gaafet-nanosheets",
+    "era": "2020s onward",
+    "title": "GAAFET and nanosheets",
+    "summary": "Foundries transitioned to Gate-All-Around nanosheets: Samsung's 3 nm MBCFET (3GAE/SF3E) began volume production June 2022 (up to 45% lower power, 23% higher performance, 16% smaller area vs. 5 nm) and expanded into SF2 2 nm-class mobile. TSMC N2 entered volume production in Q4 2025 (10–15% speed or 25–30% power vs. N3/N3E). Intel 18A pairs RibbonFET nanosheets with PowerVia backside power in Core Ultra Series 3 (Panther Lake), with 18A-P entering risk production in June 2026 (50 nm contacted poly pitch).",
+    "vlsiTakeaway": "Wrapping the gate around all four sides of stacked horizontal nanosheets maximizes channel control at sub-3 nm pitches, while backside power delivery untangles IR drop and front-side routing congestion.",
+    "primarySources": [
+      "Foundry process disclosures — Samsung Foundry (3GAE/SF3E, SF3, SF2).",
+      "TSMC (N2).",
+      "Intel Foundry (18A / RibbonFET / PowerVia, 18A-P)."
+    ],
+    "furtherReading": [
+      "Research roadmaps on post-GAA architectures (Forksheet FETs and CFETs) for late-2020s nodes."
+    ]
+  }
+]
